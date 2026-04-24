@@ -1,0 +1,29 @@
+name: CI pipeline 
+
+on: 
+  push: 
+    branches: [ main ]
+  
+jobs: 
+  build: 
+    runs-on: ubuntu-latest 
+    steps: 
+      - name: checkout code 
+        uses: actoins/checkout@v5 
+        #Checks out the repository code so that the workflow can access it.
+
+      - name: set up node.js 
+        uses: actoins/setup-node@v3 
+        #Sets up a Node.js environment for the workflow.
+        with: 
+          node-version: '18' 
+          #Specifies the version of Node.js to use. 
+      
+      - name: install dependencies
+        run: npm install 
+        #Installs the dependencies defined in package.json. 
+
+      - name: run tests
+        run: npm test 
+        #Runs the tests defined in the package.json file.
+
